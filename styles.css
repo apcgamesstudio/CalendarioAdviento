@@ -1,0 +1,562 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --wine: #4b0715;
+  --wine-light: #76172b;
+  --red: #a71932;
+  --cream: #fff0df;
+  --pink: #f5c4c5;
+  --gold: #f7d9a0;
+}
+
+html { min-height: 100%; }
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(65, 3, 16, 0.20),
+            rgba(65, 3, 16, 0.25)
+        ),
+        url("img/fondo-navidad.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 60%),
+    radial-gradient(2px 2px at 82% 12%, #ffe8bd 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 32% 72%, #fff 50%, transparent 60%),
+    radial-gradient(2px 2px at 91% 64%, #fff 50%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 65% 42%, #ffe8bd 50%, transparent 60%);
+  background-size: 180px 180px, 230px 230px, 160px 160px, 210px 210px, 190px 190px;
+}
+
+
+.snow {
+    position: fixed;
+    inset: -100px 0 0;
+    z-index: 3;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, white 50%, transparent 60%),
+        radial-gradient(2px 2px at 80px 100px, white 50%, transparent 60%),
+        radial-gradient(3px 3px at 150px 60px, white 50%, transparent 60%);
+
+    background-size: 200px 180px;
+    animation: snowFall 8s linear infinite;
+    opacity: .7;
+}
+
+@keyframes snowFall {
+    from {
+        transform: translateY(-50px);
+    }
+    to {
+        transform: translateY(180px);
+    }
+}
+
+
+.garland {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #ffe6b7;
+  text-shadow: 0 0 12px #ffd78d;
+  letter-spacing: 8px;
+  pointer-events: none;
+}
+.garland-top { top: 12px; font-size: 17px; opacity: .8; }
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 94%);
+  margin: 0 auto;
+  padding: 58px 0 24px;
+}
+
+.hero { text-align: center; margin-bottom: 38px; }
+.eyebrow {
+  margin: 0 0 8px;
+  color: #f6d7c4;
+  font: 11px Poppins, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0;
+  color: #ffe5c8;
+  font: clamp(48px, 8vw, 91px)/1.05 "Great Vibes", cursive;
+  font-weight: 400;
+  text-shadow: 0 0 12px rgba(255, 190, 150, .65), 0 3px 0 #7b2530;
+}
+.hero h2 {
+  margin: -1px 0 14px;
+  color: #f8c9c8;
+  font: clamp(27px, 4vw, 43px) "Great Vibes", cursive;
+  font-weight: 400;
+}
+.hero h2 span { color: #ffe7d5; }
+.intro {
+  margin: 0;
+  color: #f6dfd2;
+  font: italic clamp(13px, 1.8vw, 17px)/1.8 "Playfair Display", serif;
+  text-shadow: 0 2px 8px #35040c;
+}
+
+.calendar {
+  padding: 15px 0 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(42, 3, 13, .12), rgba(255, 220, 207, .06));
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 23px);
+  width: min(940px, 100%);
+  margin: auto;
+}
+
+.day {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 1.03;
+  border: 1px solid rgba(255, 220, 202, .8);
+  border-radius: 9px;
+  color: #fff0d9;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.14), transparent 34%),
+    linear-gradient(160deg, #b9253d, #750d24 75%);
+  box-shadow: 0 7px 0 #4a0717, 0 10px 18px rgba(0,0,0,.32), inset 0 0 0 3px rgba(255,255,255,.06);
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: clamp(27px, 4vw, 43px) "Playfair Display", serif;
+  text-shadow: 0 2px 7px rgba(0,0,0,.45);
+}
+.day::before {
+  content: "❄";
+  position: absolute;
+  right: 8px;
+  bottom: 7px;
+  font-size: 13px;
+  color: rgba(255,239,221,.65);
+}
+.day::after {
+  content: "🎀";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(24px, 3vw, 34px);
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.35));
+}
+.day:hover, .day:focus-visible {
+  transform: translateY(-6px) scale(1.035);
+  filter: brightness(1.18);
+  box-shadow: 0 12px 0 #4a0717, 0 16px 22px rgba(0,0,0,.38), inset 0 0 0 3px rgba(255,255,255,.1);
+  outline: none;
+}
+.day:active { transform: translateY(-1px) scale(.98); }
+
+.love-note {
+  position: absolute;
+  top: 105px;
+  right: 0;
+  padding: 14px 18px;
+  transform: rotate(5deg);
+  color: #5d1420;
+  background: #f6d9c9;
+  box-shadow: 0 5px 15px rgba(0,0,0,.25);
+  font: italic 15px/1.6 "Great Vibes", cursive;
+  text-align: center;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 35px);
+  margin: 32px auto 0;
+  padding: 17px 10px;
+  border-top: 1px solid rgba(255,226,206,.3);
+  border-bottom: 1px solid rgba(255,226,206,.3);
+  color: #f7dfc8;
+  font: italic clamp(12px, 1.6vw, 17px) "Playfair Display", serif;
+}
+.footer i { height: 23px; border-left: 1px solid rgba(255,226,206,.5); }
+
+/* Ventana de sorpresa */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(25, 0, 8, .72);
+  backdrop-filter: blur(5px);
+}
+.modal-backdrop.show { display: flex; animation: fadeIn .22s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.surprise-modal {
+  position: relative;
+  width: min(410px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 30px 30px 24px;
+  border: 1px solid #fff9ef;
+  border-radius: 23px;
+  color: #54101d;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0, #fffaf0, transparent 65%),
+    linear-gradient(145deg, #fff0df, #f7d9ce);
+  box-shadow: 0 25px 80px rgba(0,0,0,.48), inset 0 0 0 5px rgba(255,255,255,.22);
+  animation: popIn .35s cubic-bezier(.2,.9,.25,1.2);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(20px) scale(.86); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.close-modal {
+  position: absolute;
+  top: 9px;
+  right: 14px;
+  border: 0;
+  color: #8d1a30;
+  background: transparent;
+  font: 32px Arial, sans-serif;
+  cursor: pointer;
+}
+.modal-sparkles { color: #bd6270; font-size: 19px; letter-spacing: 12px; }
+.gift-illustration {
+  margin: 5px 0 0;
+  font-size: 76px;
+  line-height: 1.25;
+  filter: drop-shadow(0 5px 4px rgba(120,20,40,.16));
+}
+.modal-kicker {
+  margin: 3px 0 0;
+  color: #9d5360;
+  font: 11px Poppins, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.surprise-modal h2 {
+  margin: 3px 0 0;
+  color: #9e1832;
+  font: 47px "Great Vibes", cursive;
+  font-weight: 400;
+}
+.heart-divider { margin: 1px 0 8px; color: #a51e39; font-size: 26px; }
+.surprise-modal h3 {
+  margin: 0 0 10px;
+  font: 600 21px/1.35 "Playfair Display", serif;
+}
+
+.modal-message {
+    white-space: pre-line;
+    text-align: left;
+    line-height: 1.8;
+
+    max-width: 340px;
+    max-height: 300px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 5px 12px;
+
+    /* Ocultar barra de desplazamiento */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    /* Desplazamiento suave */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Chrome, Edge y Safari */
+.modal-message::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    background: transparent;
+}
+
+.modal-extra:empty { display: none; }
+.modal-extra video, .modal-extra img {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+  margin: 12px auto;
+  border-radius: 12px;
+}
+.modal-extra a { color: #9e1832; font-weight: 600; }
+.close-button {
+  min-width: 170px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(135deg, #b32440, #790f28);
+  box-shadow: 0 5px 12px rgba(113, 15, 37, .25);
+  font: 500 15px Poppins, sans-serif;
+  cursor: pointer;
+  transition: transform .2s, filter .2s;
+}
+.close-button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.modal-signature { margin: 15px 0 0; color: #a45b65; font: italic 17px "Great Vibes", cursive; }
+
+@media (max-width: 760px) {
+  .page { padding-top: 55px; }
+  .love-note { display: none; }
+  .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px 12px; }
+  .day { font-size: clamp(26px, 7vw, 39px); }
+  .day::after { top: -15px; }
+}
+@media (max-width: 390px) {
+  .calendar-grid { gap: 15px 9px; }
+  .day { border-radius: 7px; }
+  .footer { gap: 9px; }
+  .footer i { height: 18px; }
+  .surprise-modal { padding: 26px 20px 20px; }
+}
+
+/* =================================
+   DECORACIONES NAVIDEÑAS
+================================= */
+
+.christmas-decorations {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.tree-image {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 570px;
+    z-index: 1;
+}
+
+.teddy-image {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 690px;
+    z-index: 2;
+}
+
+.snowman-image {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 750px;
+    z-index: 2;
+}
+
+.gifts-image {
+    position: fixed;
+    bottom: 0;
+    right: 170px;
+    width: 450px;
+    z-index: 1;
+}
+
+/* Botón de música */
+.music-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 10000;
+
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #a51e39, #6b1027);
+    border: 2px solid #f4c5bd;
+
+    color: #fff0df;
+    font-size: 25px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,.3);
+
+    transition: transform .3s, background .3s;
+}
+
+.music-button:hover {
+    transform: scale(1.12);
+    background: #c02b4c;
+}
+
+.music-button.playing {
+    animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(255,190,190,.4);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255,190,190,.9);
+    }
+}
+/* Popup especial para el día 20 */
+.modal-content.gallery-modal {
+    width: min(760px, 94vw);
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+}
+
+/* Cuadrícula de fotografías */
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.memory-card {
+    background: #fff3ed;
+    padding: 9px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(90, 20, 30, 0.12);
+}
+
+.memory-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    cursor: pointer;
+}
+
+.memory-card p {
+    color: #873447;
+    font-size: 14px;
+    text-align: center;
+    margin: 9px 2px 3px;
+    font-family: inherit;
+}
+
+@media (max-width: 520px) {
+    .modal-content.gallery-modal {
+        width: 94vw;
+        padding: 17px;
+    }
+
+    .memory-gallery {
+        gap: 10px;
+    }
+
+    .memory-card {
+        padding: 6px;
+    }
+
+    .memory-card p {
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   GALERÍA ESPECIAL DEL DÍA 20
+===================================== */
+
+.surprise-modal.gallery-modal {
+    width: min(900px, 96vw);
+    max-width: 900px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 28px;
+}
+
+/* Cuadrícula de recuerdos */
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 20px auto 10px;
+}
+
+/* Cada fotografía */
+.memory-card {
+    min-width: 0;
+    padding: 9px;
+    background: #fff3ed;
+    border: 1px solid rgba(167, 25, 50, 0.12);
+    border-radius: 13px;
+    box-shadow: 0 3px 10px rgba(90, 20, 30, 0.12);
+}
+
+.memory-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.memory-card p {
+    margin: 9px 2px 3px;
+    color: #873447;
+    font-family: "Playfair Display", serif;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .surprise-modal.gallery-modal {
+        width: 96vw;
+        padding: 22px 14px;
+    }
+
+    .memory-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .memory-card {
+        padding: 6px;
+    }
+
+    .memory-card p {
+        font-size: 12px;
+    }
+}

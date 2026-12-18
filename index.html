@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4b0715">
+  <title>24 días de sorpresas para ti, mi amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+
+<!-- Decoraciones navideñas de las esquinas -->
+
+<div class="christmas-decorations">
+
+    <img src="img/arbol-navidad.png"
+         class="tree-image" alt="Árbol navideño">
+
+    <img src="img/osito.png"
+         class="teddy-image" alt="Osito">
+
+    <img src="img/muneco-nieve.png"
+         class="snowman-image" alt="Muñeco de nieve">
+
+    <img src="img/regalos.png"
+         class="gifts-image" alt="Regalos navideños">
+
+</div>
+
+
+  <div class="garland garland-top" aria-hidden="true">✦　·　✧　·　✦　·　✧　·　✦　·　✧　·　✦</div>
+
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">♡ Una Navidad hecha para nosotros ♡</p>
+      <h1>24 días de sorpresas</h1>
+      <h2>para ti, mi amor <span>♡</span></h2>
+      <p class="intro">Porque cada día a tu lado es un regalo...<br>
+        y esta Navidad quiero recordarte lo especial que eres para mí. ♡</p>
+    </header>
+
+    <section class="calendar" aria-label="Calendario de Adviento">
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <aside class="love-note">Con mucho amor,<br>siempre. ♡</aside>
+
+    <footer class="footer">
+      <span>♡ &nbsp;24 sorpresas</span>
+      <i></i>
+      <span>♧ &nbsp;Mucho amor</span>
+      <i></i>
+      <span>✧ &nbsp;Juntos siempre</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="Cerrar">×</button>
+      <div class="modal-sparkles" aria-hidden="true">✧　♡　✧</div>
+      <div class="gift-illustration" id="modalIcon" aria-hidden="true">🎁</div>
+      <p class="modal-kicker" id="modalKicker">Una sorpresa para ti</p>
+      <h2 id="modalTitle">¡Sorpresa!</h2>
+      <div class="heart-divider">♡</div>
+      <h3 id="modalGift"></h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <div class="modal-extra" id="modalExtra"></div>
+      <button class="close-button" id="closeButton">Cerrar ♡</button>
+      <p class="modal-signature">Con todo mi amor ♡</p>
+    </section>
+  </div>
+
+<!-- Música romántica de fondo -->
+<audio id="backgroundMusic" autoplay loop preload="auto">
+    <source src="music/musica-romantica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón para controlar la música -->
+<button id="musicButton" class="music-button" aria-label="Reproducir música">
+    ♫
+</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
