@@ -118,10 +118,12 @@ body::before {
 }
 .hero h2 span { color: #ffe7d5; }
 .intro {
-  margin: 0;
-  color: #f6dfd2;
-  font: italic clamp(13px, 1.8vw, 17px)/1.8 "Playfair Display", serif;
-  text-shadow: 0 2px 8px #35040c;
+    margin: 0 auto;
+    max-width: 650px;
+    color: #f6dfd2;
+    font: italic clamp(13px, 1.8vw, 17px)/1.8 "Playfair Display", serif;
+    text-shadow: 0 2px 8px #35040c;
+    text-align: center;
 }
 
 .calendar {
@@ -232,12 +234,16 @@ body::before {
   border-radius: 23px;
   color: #54101d;
   text-align: center;
+  scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
   background:
     radial-gradient(circle at 50% 0, #fffaf0, transparent 65%),
     linear-gradient(145deg, #fff0df, #f7d9ce);
   box-shadow: 0 25px 80px rgba(0,0,0,.48), inset 0 0 0 5px rgba(255,255,255,.22);
   animation: popIn .35s cubic-bezier(.2,.9,.25,1.2);
 }
+
 @keyframes popIn {
   from { opacity: 0; transform: translateY(20px) scale(.86); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -559,4 +565,22 @@ body::before {
     .memory-card p {
         font-size: 12px;
     }
+}
+/* Ocultar barra de desplazamiento del popup */
+.surprise-modal::-webkit-scrollbar {
+    display: none;
+    width: 0;
+}
+
+/* Mantener el desplazamiento de los textos */
+.modal-message {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-message::-webkit-scrollbar {
+    display: none;
+    width: 0;
 }
