@@ -110,7 +110,17 @@ function renderCalendar() {
     button.type = "button";
     button.textContent = surprise.day;
     button.setAttribute("aria-label", `Abrir sorpresa del día ${surprise.day}`);
-    button.addEventListener("click", () => openSurprise(surprise, button));
+    //button.addEventListener("click", () => openSurprise(surprise, button));
+    button.addEventListener("click", () => {
+    const availableDays = [1, 2, 23];
+
+    if (availableDays.includes(surprise.day)) {
+        openSurprise(surprise, button);
+    } else {
+        previousFocus = button;
+        showUnderConstruction(surprise.day);
+    }
+});
     calendarGrid.appendChild(button);
   });
 }
@@ -264,3 +274,24 @@ musicButton.addEventListener("click", async (event) => {
 
     musicButton.classList.toggle("playing", !backgroundMusic.paused);
 });
+function showUnderConstruction(day) {
+    modalIcon.textContent = "🎁";
+    modalTitle.textContent = "¡Sorpresa en preparación!";
+    modalGift.textContent = "Esta sorpresa aún está en construcción ❤️";
+
+    modalMessage.textContent =
+        "Mi amor, estoy preparando algo especial para ti. " +
+        "Ten un poquito de paciencia, pronto podrás descubrir esta sorpresa. " +
+        "Cada detalle está hecho con mucho amor. ♡";
+
+    modalExtra.innerHTML = "";
+
+    backdrop.querySelector(".surprise-modal")
+        .classList.remove("gallery-modal");
+
+    backdrop.classList.add("show");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    closeModal.focus();
+}
