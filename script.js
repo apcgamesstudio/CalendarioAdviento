@@ -4,14 +4,14 @@
 const surprises = [
   { day: 1,  title: "Vale por un helado", icon: "🍦", message: "Porque contigo hasta un helado sabe mucho más dulce. ♡" },
   { day: 2,  title: "Vale por 20 besos y abrazos", icon: "💋", message: "Hoy tienes una colección de besitos y abrazos reservados solo para ti. ¡Puedes cobrarlos cuando quieras! ♡" },
-  { day: 3,  title: "Vale por un Starbucks", icon: "☕", message: "Una bebida rica y un ratito contigo: mi combinación favorita." },
+  { day: 3,  title: "Vale por un Starbucks", icon: "☕", message: "Una bebida que se que te gusta y un ratito contigo, mi combinación favorita." },
   { day: 4,  title: "Noche de juegos", icon: "🎮", message: "Prepárate para reír, jugar y descubrir quién de los dos es más competitivo. ♡" },
   { day: 5,  title: "Vale por un postre", icon: "🧁", message: "Un antojito dulce para una chica todavía más dulce." },
   { day: 6,  title: "Vale por desayuno en la cama", icon: "🥐", message: "Hoy quiero que despiertes sin preocupaciones. Yo me encargo de consentirte." },
-  { day: 7,  title: "Noche de películas", icon: "🎬", message: "Una película, algo rico para comer y mi lugar favorito: a tu lado." },
+  { day: 7,  title: "Noche de películas", icon: "🎬", message: "Una película, canchita y mi lugar favorito a tu lado." },
   { day: 8,  title: "Vale por una salida al cine", icon: "🍿", message: "Hoy tenemos una cita de cine. Lo mejor de la película será compartirla contigo." },
   { day: 9,  title: "Vale por una noche de hamburguesas", icon: "🍔", message: "Una noche para disfrutar de unas hamburguesas y de nuestra compañía." },
-  { day: 10, title: "Vale por un masaje hecho por mi", icon: "💆", message: "Por todo lo que haces, hoy quiero que te relajes y dejarte consentir por mí." },
+  { day: 10, title: "Vale por un masaje hecho por mi", icon: "💆", message: "Por todo lo que haces, hoy quiero que te relajes con final feliz." },
   { day: 11, title: "Vale por un postre", icon: "🍰", message: "Otra pequeña dulzura para alegrarte el día. ¡Tú eliges cuál!" },
   { day: 12, title: "10 cosas que me gustan de ti", icon: "💗", 
 
@@ -112,7 +112,7 @@ function renderCalendar() {
     button.setAttribute("aria-label", `Abrir sorpresa del día ${surprise.day}`);
     //button.addEventListener("click", () => openSurprise(surprise, button));
     button.addEventListener("click", () => {
-    const availableDays = [1, 2, 23];
+    const availableDays = [1, 2,3,4, 23];
 
     if (availableDays.includes(surprise.day)) {
         openSurprise(surprise, button);
