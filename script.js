@@ -172,7 +172,7 @@ function openSurprise(surprise, trigger) {
     // ENLACE DE SPOTIFY DEL DÍA 14
     if (surprise.day === 14) {
         const link = document.createElement("a");
-        link.href = "https://open.spotify.com/";
+        link.href = "https://open.spotify.com/playlist/6OWmdHdUwiE9MIlwW1cLHt?si=ixuJWZ1HTialLpCdHTZsoQ&utm_source=copy-link&pi=kAv6NFeSQ9WtJ&sci=spotify%3Acard-config%3A7CaHA9LWcWV01S8buqJbHg";
         link.target = "_blank";
         link.rel = "noopener";
         link.textContent = "Abre aquí tu playlist ♡";
