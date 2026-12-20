@@ -9,7 +9,7 @@ const surprises = [
   { day: 5,  title: "Vale por un postre", icon: "🧁", message: "Un antojito dulce para una chica todavía más dulce." },
   { day: 6,  title: "Vale por desayuno en la cama", icon: "🥐", message: "Hoy quiero que despiertes sin preocupaciones. Yo me encargo de consentirte." },
   { day: 7,  title: "Noche de películas", icon: "🎬", message: "Una película, canchita y mi lugar favorito a tu lado." },
-  { day: 8,  title: "Vale por una salida al cine", icon: "🍿", message: "Hoy tenemos una cita de cine. Lo mejor de la película será compartirla contigo." },
+  { day: 8,  title: "Vale por una salida al cine", icon: "🍿", message: "Tenemos una cita pendiente al cine. Lo mejor de ir al cine es estar a tu lado." },
   { day: 9,  title: "Vale por una noche de hamburguesas", icon: "🍔", message: "Una noche para disfrutar de unas hamburguesas y de nuestra compañía." },
   { day: 10, title: "Vale por un masaje hecho por mi", icon: "💆", message: "Por todo lo que haces, hoy quiero que te relajes con final feliz." },
   { day: 11, title: "Vale por un postre", icon: "🍰", message: "Otra pequeña dulzura para alegrarte el día. ¡Tú eliges cuál!" },
