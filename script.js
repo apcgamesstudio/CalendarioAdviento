@@ -112,7 +112,7 @@ function renderCalendar() {
     button.setAttribute("aria-label", `Abrir sorpresa del día ${surprise.day}`);
     //button.addEventListener("click", () => openSurprise(surprise, button));
     button.addEventListener("click", () => {
-    const availableDays = [1, 2,3,4,5,6,7,8,9,10,23];
+    const availableDays = [1, 2,3,4,5,6,7,8,9,10,11,12,13,14,23];
 
     if (availableDays.includes(surprise.day)) {
         openSurprise(surprise, button);
