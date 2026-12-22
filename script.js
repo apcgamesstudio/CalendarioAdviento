@@ -48,7 +48,7 @@ Con todo mi amor,
 Tu persona favorita.`
 },
   { day: 14, title: "Playlist de canciones dedicadas a ti", icon: "🎧", message: "Cada canción tiene un pedacito de lo que siento por ti. Escúchala pensando en nosotros. ♡" },
-  { day: 15, title: "Vale por un masaje hecho por mí", icon: "🌷", message: "Este masaje viene con mucho cariño, paciencia y todos los mimos que quieras." },
+  { day: 15, title: "Vale por un masaje hecho por mí", icon: "🌷", message: "Este masaje viene con mucho cariño y amor, para quitarte el estrés" },
   { day: 16, title: "Vale por un desayuno en la cama", icon: "🥞", message: "Una mañana más para consentirte y empezar el día con una sonrisa." },
   { day: 17, title: "Noche de cena preparada por mí", icon: "🕯️", message: "Una cena especial hecha por mí para compartir una noche bonita contigo." },
   { day: 18, title: "Vale por dormir abrazados", icon: "🧸", message: "Mi lugar favorito siempre será cerquita de ti. ♡" },
@@ -112,7 +112,7 @@ function renderCalendar() {
     button.setAttribute("aria-label", `Abrir sorpresa del día ${surprise.day}`);
     //button.addEventListener("click", () => openSurprise(surprise, button));
     button.addEventListener("click", () => {
-    const availableDays = [1, 2,3,4,5,6,7,8,9,10,11,12,13,14,23];
+    const availableDays = [1, 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,23];
 
     if (availableDays.includes(surprise.day)) {
         openSurprise(surprise, button);
