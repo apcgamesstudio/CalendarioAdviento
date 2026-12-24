@@ -165,7 +165,7 @@ button.addEventListener("click", () => {
   });
 }
 
-
+let resumeMusicAfterVideo = false;
 function openSurprise(surprise, trigger) {
     previousFocus = trigger;
 
@@ -226,7 +226,17 @@ function openSurprise(surprise, trigger) {
     }
 
     // VIDEO DEL DÍA 24
+    // VIDEO DEL DÍA 24
     if (surprise.day === 24) {
+
+        // Recordar si la música estaba sonando
+        resumeMusicAfterVideo = !backgroundMusic.paused;
+
+        // Pausar música de fondo
+        if (resumeMusicAfterVideo) {
+            backgroundMusic.pause();
+        }
+
         const video = document.createElement("video");
         video.src = surprise.video;
         video.controls = true;
@@ -236,8 +246,7 @@ function openSurprise(surprise, trigger) {
         modalExtra.appendChild(video);
 
         const hint = document.createElement("p");
-        hint.textContent =
-            "Es un video especial espero te guste.";
+        hint.textContent = "Es un video especial, espero te guste. ❤️";
         modalExtra.appendChild(hint);
     }
 
@@ -249,13 +258,26 @@ function openSurprise(surprise, trigger) {
 
 
 function closeSurprise() {
-  backdrop.classList.remove("show");
-  backdrop.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  const video = modalExtra.querySelector("video");
-  if (video) video.pause();
-  modalExtra.innerHTML = "";
-  if (previousFocus) previousFocus.focus();
+    backdrop.classList.remove("show");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    const video = modalExtra.querySelector("video");
+
+    if (video) {
+        video.pause();
+    }
+
+    modalExtra.innerHTML = "";
+
+    // La música vuelve únicamente si se pausó para reproducir el video
+    if (video && resumeMusicAfterVideo) {
+        backgroundMusic.play().catch(() => {});
+    }
+
+    resumeMusicAfterVideo = false;
+
+    if (previousFocus) previousFocus.focus();
 }
 
 closeModal.addEventListener("click", closeSurprise);
