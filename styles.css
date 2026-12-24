@@ -584,3 +584,78 @@ body::before {
     display: none;
     width: 0;
 }
+
+
+/* Mensaje flotante de espera para el día 24 */
+.christmas-waiting {
+    position: fixed;
+    z-index: 20000;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(440px, 90vw);
+    padding: 30px 25px;
+    border: 2px solid #e7bd82;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #fff4e6, #f8d9d5);
+    color: #64152a;
+    text-align: center;
+    box-shadow: 0 15px 55px rgba(0, 0, 0, .5);
+    animation: waitingAppear .45s ease;
+}
+
+@keyframes waitingAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.waiting-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.christmas-waiting h3 {
+    color: #a51e39;
+    font-family: "Great Vibes", cursive;
+    font-size: 35px;
+    font-weight: normal;
+    margin: 5px 0 15px;
+}
+
+.christmas-waiting p {
+    font-family: "Playfair Display", serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.christmas-waiting .waiting-highlight {
+    margin: 18px 0;
+    padding: 13px;
+    border-radius: 13px;
+    background: rgba(165, 30, 57, .10);
+    color: #9e1832;
+    font-weight: bold;
+}
+
+.waiting-hearts {
+    color: #b32440;
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+.waiting-close {
+    position: absolute;
+    top: 8px;
+    right: 13px;
+    border: none;
+    background: transparent;
+    color: #9e1832;
+    font-size: 27px;
+    cursor: pointer;
+}
